@@ -13,6 +13,9 @@ const files=[
  ...[0,1,2,3].map(i=>`assets/generated/cosmic-0${i}.b64`),
 ];
 for(const relative of files)await copy(relative);
+// The original artwork remains the fallback if the optional video has not yet been uploaded.
+const livingVideo='assets/cosmos/dreamscape-living-cosmos-loop.mp4';
+try { await stat(path.join(root,livingVideo)); await copy(livingVideo); } catch(e) { if(e.code!=='ENOENT') throw e; console.warn('Living cosmos video not present; using original artwork.'); }
 let html=await readFile(path.join(root,'index.html'),'utf8');html=html.replace('<html lang="en">','<html lang="en" data-preview="demo">').replace('Dreamscape — Your inner cosmos','Dreamscape — Demonstration preview');await writeFile(path.join(output,'index.html'),html);
 let reference=await readFile(path.join(root,'dream-world-reference.html'),'utf8');
 // The shared parent supplies atmosphere. Public demonstration never loads legacy symbol data/audio.
